@@ -1,49 +1,68 @@
 💸 MyFunds
-YOUR MONEY. YOUR CONTROL.
-Una forma simple, moderna y privada de administrar tu dinero.
-Controlá tus ingresos, gastos y ahorros desde un solo lugar.
-✨️ ¿Qué es MyFunds?
-MyFunds es una aplicación de finanzas personales diseñada para ayudarte a tener el control de tu dinero.
-Sin complicaciones, sin cuentas bancarias conectadas y sin depender de Internet.
-Su objetivo es ofrecer una experiencia sencilla para registrar cada movimiento y conocer exactamente cuánto dinero tenés disponible.
-🚀 Características
-FunciónDescripción💰 Saldo disponibleConsultá cuánto dinero tenés.🏦 AhorrosSepará dinero de tus gastos cotidianos.📊 Patrimonio totalVisualizá tu dinero disponible más tus ahorros.📥 IngresosRegistrá el dinero que recibís.📤 GastosLlevá un registro de tus compras.🔄 TransferenciasMové dinero entre saldo y ahorros.📜 HistorialConsultá tus movimientos anteriores.🗑️ EliminaciónEliminá movimientos registrados por error. 
-📱 Diseñada para Android
-MyFunds está desarrollada utilizando tecnologías web y Capacitor.
-• Interfaz adaptable a dispositivos móviles.
-• Aplicación instalable mediante APK.
-• Almacenamiento local.
-• Funcionamiento sin conexión a Internet.
-🔒 Privacidad
-Tu dinero es tuyo. Tus datos también.
-MyFunds utiliza almacenamiento local (localStorage) para guardar la información en el dispositivo.
-• No necesita conectarse a una cuenta bancaria.
-• No requiere Internet para registrar movimientos.
-• No necesita crear una cuenta de usuario.
-Importante: los datos se almacenan localmente. Si borrás los datos de la aplicación, podrías perderlos.
-🛠️ Tecnologías
-• HTML5
-• CSS3
-• JavaScript
-• Capacitor
-• Android
-📥 Descargas
-Podés encontrar las versiones disponibles de MyFunds en la sección Releases.
-Cada lanzamiento puede incluir su correspondiente archivo APK.
-➡️ Ver todas las versiones
-🗺️ Roadmap
-• [x] Interfaz inicial.
-• [x] Registro de ingresos.
-• [x] Registro de gastos.
-• [x] Sistema de ahorros.
-• [x] Historial de movimientos.
-• [x] Almacenamiento local.
-• [x] Primera versión Android.
-• [ ] Exportación de datos.
-• [ ] Copias de seguridad.
-• [ ] Estadísticas y gráficos.
-• [ ] Publicación en Google Play.
-👨‍💻 Desarrollo
-MyFunds es un proyecto independiente.
-Creado con el objetivo de construir una herramienta práctica para administrar las finanzas personales 
-MYFUNDS
+
+Your money. Your control.
+
+MyFunds es una aplicación de finanzas personales diseñada para administrar ingresos, gastos y ahorros de manera sencilla, organizada y privada.
+
+Su objetivo es ofrecer una herramienta práctica para tener un mayor control sobre el dinero, sin complicaciones ni funciones innecesarias.
+
+---
+
+✨ Características
+
+- 💰 Saldo disponible: consultá cuánto dinero tenés.
+- 🏦 Ahorros: separá dinero de tu saldo disponible.
+- 📊 Patrimonio total: visualizá tu dinero total.
+- 📥 Ingresos: registrá el dinero que recibís.
+- 📤 Gastos: llevá un registro de tus compras.
+- 🔄 Transferencias: mové dinero entre saldo y ahorros.
+- 📜 Historial: consultá tus movimientos anteriores.
+- 🗑️ Gestión de movimientos: eliminá registros cuando sea necesario.
+
+🎨 Diseño y experiencia
+
+- 🌙 Interfaz minimalista con tema oscuro.
+- 📱 Adaptada a dispositivos Android.
+- 🧭 Navegación sencilla e intuitiva.
+- 📡 Funcionamiento sin conexión a Internet.
+
+🔐 Privacidad y almacenamiento
+
+MyFunds utiliza almacenamiento local mediante "localStorage".
+
+- 🔒 No requiere crear una cuenta.
+- 🏦 No necesita vincular cuentas bancarias.
+- 🌐 No necesita conexión permanente a Internet.
+- 📲 La información se almacena en el dispositivo.
+
+Importante: al borrar los datos de la aplicación, cambiar de dispositivo o perder el almacenamiento local, podrías perder tus movimientos.
+
+⚙️ Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- JavaScript
+- Capacitor
+- Android
+
+🗺️ Próximas mejoras
+
+- [ ] 📁 Exportación de datos.
+- [ ] ☁️ Copias de seguridad.
+- [ ] 📊 Estadísticas financieras.
+- [ ] 📈 Gráficos de ingresos y gastos.
+- [ ] 🎨 Mejoras de interfaz y experiencia de usuario.
+
+💡 Filosofía del proyecto
+
+MyFunds nace de una idea simple: administrar el dinero no debería ser complicado.
+
+Una herramienta sencilla, privada y funcional para tener tus finanzas bajo control.
+
+---
+
+<div align="center">💜 MyFunds
+
+Your money. Your control.
+
+</div>
