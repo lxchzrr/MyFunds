@@ -1,13 +1,16 @@
-<!DOCTYPE html><html lang="es">
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10131c">
-<title>MyFunds</title><style>
+<title>MyFunds</title>
+<style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif;padding:22px}
+body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif;padding:22px;padding-bottom:40px}
 header{margin-bottom:25px}
 h1{font-size:29px;margin:0}
+h2{font-size:17px;margin-top:0}
 .sub,.label,.small{color:#9299aa}
 .sub{font-size:13px;margin-top:6px}
 .card{background:#1b2030;border:1px solid #292f40;padding:19px;border-radius:17px;margin-bottom:15px}
@@ -15,52 +18,137 @@ h1{font-size:29px;margin:0}
 .balance{font-size:32px;font-weight:bold;margin:10px 0;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .value{font-size:20px;font-weight:bold;margin-top:9px;overflow-wrap:anywhere}
-h2{font-size:17px;margin-top:0}
 input,select,button{width:100%;padding:14px;border-radius:10px;border:1px solid #353c50;background:#111623;color:white;font-size:15px;margin-top:10px}
 button{background:#7186ff;border:0;font-weight:bold;cursor:pointer}
 .row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #30364a;gap:10px}
 .small{font-size:12px;margin-top:5px}
 .delete{width:auto;padding:8px 11px;background:#8e3847}
+.secondary{background:#343c54}
 .green{color:#65d9a0}
 .red{color:#ff7888}
-</style></head><body><header>
+.progress{height:10px;background:#111623;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress div{height:100%;background:#7186ff;border-radius:20px}
+.goal{padding:15px 0;border-bottom:1px solid #30364a}
+.goal-top{display:flex;justify-content:space-between;gap:10px}
+.goal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goal-actions button{font-size:13px;padding:11px}
+nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:5px}
+nav button{min-width:max-content;width:auto;margin:0;padding:11px 15px;background:#1b2030;color:#aeb5c7}
+nav button.active{background:#7186ff;color:white}
+section{display:none}
+section.active{display:block}
+canvas{width:100%;height:220px;display:block;margin-top:12px}
+.chart-legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#aeb5c7;margin-top:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.empty{color:#9299aa;font-size:13px;padding:12px 0}
+.error{color:#ff7888;font-size:13px;margin-top:9px}
+@media(max-width:380px){body{padding:15px}.balance{font-size:27px}}
+</style>
+</head>
+<body>
+
+<header>
 <h1>MyFunds 💰</h1>
 <div class="sub">Tu dinero, bajo tu control.</div>
-</header><div class="card">
+</header>
+
+<nav>
+<button class="active" onclick="showTab('home',this)">Inicio</button>
+<button onclick="showTab('goals',this)">🎯 Metas</button>
+<button onclick="showTab('stats',this)">📊 Estadísticas</button>
+<button onclick="showTab('historyTab',this)">📜 Historial</button>
+</nav>
+
+<section id="home" class="active">
+<div class="card">
 <div class="label">DINERO DISPONIBLE</div>
 <div class="balance" id="available">$0</div>
 <div class="small">Dinero que podés utilizar.</div>
-</div><div class="grid">
+</div>
+
+<div class="grid">
 <div class="card">
 <div class="label">AHORROS</div>
 <div class="value green" id="savings">$0</div>
-</div><div class="card">
+</div>
+<div class="card">
 <div class="label">PATRIMONIO TOTAL</div>
 <div class="value" id="total">$0</div>
 </div>
-</div><div class="card">
-<h2>➕ Registrar movimiento</h2><select id="type">
+</div>
+
+<div class="card">
+<h2>➕ Registrar movimiento</h2>
+<select id="type">
 <option value="income">Ingreso (+)</option>
 <option value="expense">Gasto (-)</option>
 <option value="save">Pasar a ahorros</option>
 <option value="withdraw">Retirar de ahorros</option>
-</select><input id="amount" type="number" min="0.01" step="0.01" placeholder="Importe en pesos">
-<input id="description" type="text" placeholder="Descripción"><button onclick="addMovement()">Registrar movimiento</button>
+</select>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="Importe en pesos">
+<input id="description" type="text" placeholder="Descripción">
+<button onclick="addMovement()">Registrar movimiento</button>
+<div class="error" id="error" role="status"></div>
+</div>
+</section>
 
-<div class="small" id="error" role="status"></div>
-</div><div class="card">
+<section id="goals">
+<div class="card">
+<h2>🎯 Crear una meta</h2>
+<input id="goalName" type="text" maxlength="40" placeholder="Nombre de la meta">
+<input id="goalTarget" type="number" min="0.01" step="0.01" placeholder="Monto objetivo">
+<button onclick="createGoal()">Crear meta</button>
+<div class="error" id="goalError"></div>
+</div>
+
+<div class="card">
+<h2>Mis metas</h2>
+<div id="goalsList"></div>
+</div>
+</section>
+
+<section id="stats">
+<div class="card">
+<h2>📊 Ingresos y gastos</h2>
+<div class="small">Comparación de los últimos seis meses.</div>
+<canvas id="monthlyChart"></canvas>
+<div class="chart-legend">
+<span><i class="dot" style="background:#65d9a0"></i>Ingresos</span>
+<span><i class="dot" style="background:#ff7888"></i>Gastos</span>
+</div>
+</div>
+
+<div class="card">
+<h2>💸 Distribución de gastos</h2>
+<div class="small">Gastos registrados por descripción.</div>
+<canvas id="expenseChart"></canvas>
+</div>
+
+<div class="card">
+<h2>📈 Evolución del patrimonio</h2>
+<div class="small">Patrimonio según tus movimientos registrados.</div>
+<canvas id="balanceChart"></canvas>
+</div>
+</section>
+
+<section id="historyTab">
+<div class="card">
 <h2>📜 Historial</h2>
 <div id="history"></div>
-</div><script>
+</div>
+</section>
+
+<script>
 const KEY="myfunds_v2";
 
 let data={
  available:0,
  savings:0,
- movements:[]
+ movements:[],
+ goals:[]
 };
 
-try {
+try{
  const saved=localStorage.getItem(KEY);
  if(saved){
   const parsed=JSON.parse(saved);
@@ -68,10 +156,11 @@ try {
      Number.isFinite(parsed.savings)&&
      Array.isArray(parsed.movements)){
    data=parsed;
+   if(!Array.isArray(data.goals))data.goals=[];
   }
  }
-} catch(e){
- console.error("No se pudieron cargar los datos",e);
+}catch(e){
+ console.error("Error al cargar los datos",e);
 }
 
 const money=n=>new Intl.NumberFormat("es-AR",{
@@ -87,6 +176,14 @@ function saveData(){
  }catch(e){
   alert("No se pudieron guardar los datos.");
  }
+}
+
+function showTab(id,button){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ if(id==="stats")drawCharts();
 }
 
 function addMovement(){
@@ -106,13 +203,12 @@ function addMovement(){
   return;
  }
 
- if(type==="withdraw"&&amount>data.savings){
-  error.textContent="No tenés suficientes ahorros.";
+ if(type==="withdraw"&&amount>unallocatedSavings()){
+  error.textContent="Ese dinero está asignado a tus metas.";
   return;
  }
 
  if(type==="income")data.available+=amount;
-
  if(type==="expense")data.available-=amount;
 
  if(type==="save"){
@@ -125,16 +221,100 @@ function addMovement(){
   data.available+=amount;
  }
 
- data.movements.unshift({
-  type,
-  amount,
-  description:description||"Sin descripción",
-  date:new Date().toLocaleDateString("es-AR")
- });
+ record(type,amount,description||"Sin descripción");
 
  document.getElementById("amount").value="";
  document.getElementById("description").value="";
+ saveData();
+}
 
+function record(type,amount,description,goalId=null){
+ data.movements.unshift({
+  type,amount,description,
+  goalId,
+  date:new Date().toISOString()
+ });
+}
+
+function unallocatedSavings(){
+ const allocated=data.goals.reduce((sum,g)=>sum+g.saved,0);
+ return Math.max(0,data.savings-allocated);
+}
+
+function createGoal(){
+ const name=document.getElementById("goalName").value.trim();
+ const target=Number(document.getElementById("goalTarget").value);
+ const error=document.getElementById("goalError");
+ error.textContent="";
+
+ if(!name){
+  error.textContent="Escribí un nombre para la meta.";
+  return;
+ }
+ if(!Number.isFinite(target)||target<=0){
+  error.textContent="Ingresá un monto objetivo válido.";
+  return;
+ }
+
+ data.goals.push({
+  id:Date.now().toString()+Math.random().toString(16).slice(2),
+  name,target,saved:0
+ });
+
+ document.getElementById("goalName").value="";
+ document.getElementById("goalTarget").value="";
+ saveData();
+}
+
+function contribute(id){
+ const goal=data.goals.find(g=>g.id===id);
+ if(!goal)return;
+
+ const amount=Number(prompt("¿Cuánto querés agregar a esta meta?"));
+ if(!Number.isFinite(amount)||amount<=0)return;
+
+ if(amount>data.available){
+  alert("No tenés suficiente dinero disponible.");
+  return;
+ }
+
+ data.available-=amount;
+ data.savings+=amount;
+ goal.saved+=amount;
+ record("goalSave",amount,"Aporte a: "+goal.name,id);
+ saveData();
+}
+
+function withdrawGoal(id){
+ const goal=data.goals.find(g=>g.id===id);
+ if(!goal)return;
+
+ const amount=Number(prompt("¿Cuánto querés retirar de esta meta?"));
+ if(!Number.isFinite(amount)||amount<=0)return;
+
+ if(amount>goal.saved){
+  alert("La meta no tiene tanto dinero.");
+  return;
+ }
+
+ goal.saved-=amount;
+ data.savings-=amount;
+ data.available+=amount;
+ record("goalWithdraw",amount,"Retiro de: "+goal.name,id);
+ saveData();
+}
+
+function deleteGoal(id){
+ const goal=data.goals.find(g=>g.id===id);
+ if(!goal)return;
+
+ if(goal.saved>0){
+  alert("Primero retirás el dinero de esta meta.");
+  return;
+ }
+
+ if(!confirm("¿Eliminar esta meta?"))return;
+ data.goals=data.goals.filter(g=>g.id!==id);
  saveData();
 }
 
@@ -156,17 +336,35 @@ function deleteMovement(index){
   data.available-=m.amount;
  }
 
+ if(m.type==="goalSave"){
+  const goal=data.goals.find(g=>g.id===m.goalId);
+  if(!goal||goal.saved<m.amount){
+   alert("No se puede eliminar: el dinero de esta meta ya fue modificado.");
+   return;
+  }
+  goal.saved-=m.amount;
+  data.savings-=m.amount;
+  data.available+=m.amount;
+ }
+
+ if(m.type==="goalWithdraw"){
+  const goal=data.goals.find(g=>g.id===m.goalId);
+  if(!goal||data.available<m.amount){
+   alert("No se puede eliminar: no hay saldo disponible suficiente para revertirlo.");
+   return;
+  }
+  goal.saved+=m.amount;
+  data.savings+=m.amount;
+  data.available-=m.amount;
+ }
+
  data.movements.splice(index,1);
  saveData();
 }
 
 function escapeHTML(s){
  return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
@@ -176,35 +374,228 @@ function render(){
  document.getElementById("total").textContent=money(data.available+data.savings);
 
  const history=document.getElementById("history");
+ const names={
+  income:"Ingreso",
+  expense:"Gasto",
+  save:"Ahorro",
+  withdraw:"Retiro de ahorro",
+  goalSave:"Aporte a meta",
+  goalWithdraw:"Retiro de meta"
+ };
 
  if(!data.movements.length){
-  history.innerHTML='<div class="small">Todavía no hay movimientos.</div>';
+  history.innerHTML='<div class="empty">Todavía no hay movimientos.</div>';
+ }else{
+  history.innerHTML=data.movements.map((m,i)=>{
+   const positive=m.type==="income"||m.type==="withdraw"||m.type==="goalWithdraw";
+   const sign=positive?"+":"-";
+   const date=new Date(m.date);
+   const dateText=isNaN(date)?"Fecha desconocida":date.toLocaleDateString("es-AR");
+
+   return `<div class="row">
+    <div>
+     <b>${escapeHTML(m.description)}</b>
+     <div class="small">${names[m.type]||"Movimiento"} · ${dateText}</div>
+    </div>
+    <div style="text-align:right">
+     <b class="${positive?"green":"red"}">${sign}${money(m.amount)}</b>
+     <button class="delete" onclick="deleteMovement(${i})">Eliminar</button>
+    </div>
+   </div>`;
+  }).join("");
+ }
+
+ renderGoals();
+}
+
+function renderGoals(){
+ const list=document.getElementById("goalsList");
+
+ if(!data.goals.length){
+  list.innerHTML='<div class="empty">Todavía no creaste ninguna meta.</div>';
   return;
  }
 
- history.innerHTML=data.movements.map((m,i)=>{
-  const names={
-   income:"Ingreso",
-   expense:"Gasto",
-   save:"Ahorro",
-   withdraw:"Retiro de ahorro"
-  };
+ list.innerHTML=data.goals.map(g=>{
+  const percent=Math.min(100,(g.saved/g.target)*100);
+  const complete=g.saved>=g.target;
 
-  const sign=m.type==="income"||m.type==="withdraw"?"+":"-";
-
-  return `<div class="row">
-   <div>
-    <b>${escapeHTML(m.description)}</b>
-    <div class="small">${names[m.type]} · ${escapeHTML(m.date)}</div>
+  return `<div class="goal">
+   <div class="goal-top">
+    <div>
+     <b>${escapeHTML(g.name)}</b>
+     <div class="small">${money(g.saved)} de ${money(g.target)}</div>
+    </div>
+    <b class="${complete?"green":""}">${percent.toFixed(1)}%</b>
    </div>
-   <div style="text-align:right">
-    <b class="${sign==="+"?"green":"red"}">${sign}${money(m.amount)}</b>
-    <button class="delete" onclick="deleteMovement(${i})">Eliminar</button>
+   <div class="progress"><div style="width:${percent}%"></div></div>
+   <div class="small">${complete?"🎉 ¡Meta alcanzada!":"Faltan "+money(Math.max(0,g.target-g.saved))}</div>
+   <div class="goal-actions">
+    <button onclick="contribute('${g.id}')">➕ Agregar dinero</button>
+    <button class="secondary" onclick="withdrawGoal('${g.id}')">Retirar dinero</button>
    </div>
+   <button class="delete" onclick="deleteGoal('${g.id}')">Eliminar meta</button>
   </div>`;
  }).join("");
 }
 
+function resizeCanvas(canvas){
+ const rect=canvas.getBoundingClientRect();
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=rect.width*ratio;
+ canvas.height=220*ratio;
+ const ctx=canvas.getContext("2d");
+ ctx.scale(ratio,ratio);
+ return {ctx,w:rect.width,h:220};
+}
+
+function drawBarChart(canvasId,labels,series){
+ const canvas=document.getElementById(canvasId);
+ const {ctx,w,h}=resizeCanvas(canvas);
+ const left=48,bottom=35,top=15;
+ const plotH=h-top-bottom;
+ const plotW=w-left-10;
+ const max=Math.max(1,...series.flatMap(s=>s.values));
+ ctx.font="10px Arial";
+ ctx.fillStyle="#9299aa";
+ ctx.strokeStyle="#353c50";
+
+ for(let i=0;i<=4;i++){
+  const y=top+plotH*i/4;
+  ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-8,y);ctx.stroke();
+  ctx.fillText(Math.round(max*(1-i/4)),3,y+4);
+ }
+
+ const groupW=plotW/labels.length;
+ const barW=Math.min(15,groupW/(series.length+1));
+
+ labels.forEach((label,i)=>{
+  series.forEach((s,j)=>{
+   const value=s.values[i]||0;
+   const bh=value/max*(plotH-5);
+   ctx.fillStyle=s.color;
+   ctx.fillRect(left+i*groupW+groupW/2-barW*series.length/2+j*barW,top+plotH-bh,barW-2,bh);
+  });
+  ctx.fillStyle="#9299aa";
+  ctx.textAlign="center";
+  ctx.fillText(label,left+i*groupW+groupW/2,h-10);
+ });
+ ctx.textAlign="left";
+}
+
+function drawPieChart(){
+ const canvas=document.getElementById("expenseChart");
+ const {ctx,w,h}=resizeCanvas(canvas);
+ const totals={};
+
+ data.movements.filter(m=>m.type==="expense").forEach(m=>{
+  totals[m.description]=(totals[m.description]||0)+m.amount;
+ });
+
+ const entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ const total=entries.reduce((s,e)=>s+e[1],0);
+
+ if(!total){
+  ctx.fillStyle="#9299aa";
+  ctx.font="13px Arial";
+  ctx.fillText("Todavía no hay gastos registrados.",10,35);
+  return;
+ }
+
+ const colors=["#7186ff","#65d9a0","#ff7888","#e7b96a","#b78aff","#53c7d7"];
+ const cx=Math.min(w*.35,100),cy=105,r=75;
+ let angle=-Math.PI/2;
+
+ entries.forEach((e,i)=>{
+  const slice=e[1]/total*Math.PI*2;
+  ctx.beginPath();
+  ctx.moveTo(cx,cy);
+  ctx.arc(cx,cy,r,angle,angle+slice);
+  ctx.closePath();
+  ctx.fillStyle=colors[i];
+  ctx.fill();
+  angle+=slice;
+ });
+
+ ctx.font="11px Arial";
+ entries.forEach((e,i)=>{
+  const y=35+i*27;
+  ctx.fillStyle=colors[i];
+  ctx.fillRect(w*.63,y-9,9,9);
+  ctx.fillStyle="#d5d9e5";
+  const label=e[0].length>14?e[0].slice(0,13)+"…":e[0];
+  ctx.fillText(label,w*.63+14,y);
+  ctx.fillStyle="#9299aa";
+  ctx.fillText(money(e[1]),w*.63+14,y+11);
+ });
+}
+
+function drawLineChart(){
+ const canvas=document.getElementById("balanceChart");
+ const {ctx,w,h}=resizeCanvas(canvas);
+ const movements=[...data.movements].reverse();
+ let balance=data.available+data.savings;
+ const points=[balance];
+
+ movements.forEach(m=>{
+  if(m.type==="income")balance-=m.amount;
+  if(m.type==="expense")balance+=m.amount;
+  points.push(balance);
+ });
+
+ const recent=points.slice(-12);
+ const min=Math.min(0,...recent),max=Math.max(1,...recent);
+ const left=48,right=12,top=15,bottom=30;
+ const ph=h-top-bottom,pw=w-left-right;
+
+ ctx.strokeStyle="#353c50";
+ ctx.fillStyle="#9299aa";
+ ctx.font="10px Arial";
+
+ for(let i=0;i<=4;i++){
+  const y=top+ph*i/4;
+  ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+  ctx.fillText(money(max-(max-min)*i/4),2,y+4);
+ }
+
+ ctx.beginPath();
+ recent.forEach((v,i)=>{
+  const x=left+(recent.length===1?0:i/(recent.length-1))*pw;
+  const y=top+(max-v)/(max-min||1)*ph;
+  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ });
+ ctx.strokeStyle="#7186ff";
+ ctx.lineWidth=3;
+ ctx.stroke();
+}
+
+function drawCharts(){
+ const now=new Date();
+ const labels=[];
+ const income=[];
+ const expenses=[];
+
+ for(let i=5;i>=0;i--){
+  const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+  labels.push(d.toLocaleDateString("es-AR",{month:"short"}));
+  const month=d.getMonth(),year=d.getFullYear();
+  const matching=data.movements.filter(m=>{
+   const date=new Date(m.date);
+   return date.getMonth()===month&&date.getFullYear()===year;
+  });
+  income.push(matching.filter(m=>m.type==="income").reduce((s,m)=>s+m.amount,0));
+  expenses.push(matching.filter(m=>m.type==="expense").reduce((s,m)=>s+m.amount,0));
+ }
+
+ drawBarChart("monthlyChart",labels,[
+  {values:income,color:"#65d9a0"},
+  {values:expenses,color:"#ff7888"}
+ ]);
+ drawPieChart();
+ drawLineChart();
+}
+
 render();
-</script></body>
+</script>
+</body>
 </html>
